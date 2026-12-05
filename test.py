@@ -90,6 +90,22 @@ import math
 
 # print()
 
-s1 = "helo"
-s2 = s1[1:]
-print(s2)
+# s1 = "helo"
+# s2 = s1[1:]
+# print(s2)
+
+
+
+n = int(input())
+arr = list(map(int, input().split()))
+s = sm = arr[0]
+for i in range(1, len(arr)):
+    if arr[i] > s + arr[i]:
+        s = arr[i]
+    else:
+        s = s + arr[i]
+
+    if s > sm:
+        sm = s
+print(sm)
+

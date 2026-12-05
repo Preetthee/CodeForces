@@ -1,0 +1,1 @@
+{"name":"Local: test2","url":"d:\\Coding\\CodeForces\\test2.py","tests":[{"id":1785713242592,"input":"4\n5","output":"Enter True (Exact) Value: Enter Calculated (Solver) Value: \n--- Error Report ---\nAbsolute Error:   1.0\nPercentage Error: 25.0%"}],"interactive":false,"memoryLimit":1024,"timeLimit":3000,"srcPath":"d:\\Coding\\CodeForces\\test2.py","group":"local","local":true}
