@@ -1,0 +1,24 @@
+start = input()
+startT = input()
+end = input()
+endT = input()
+start = start.replace("Dia ", "", -1)
+start = int(start)
+startT = startT.replace(": ", "", -1)
+HS, MS, SS = map(int, (startT).split())
+end = end.replace("Dia ", "", -1)
+end = int(end)
+endT = endT.replace(": ", "", -1)
+HE, ME, SE = map(int, (endT).split())
+totalStartSecond = HS*3600+MS*60+SS
+totalEndSecond = HE*3600+ME*60+SE
+totalDay = end - start
+lastRemaining = (24*3600)-totalEndSecond
+eventTimeTS = ((totalDay+1)*(24*3600))-(totalStartSecond+lastRemaining)
+eventTimeD = eventTimeTS // 86400
+eventTimeTS %= 86400
+eventTimeH = eventTimeTS // 3600
+eventTimeTS %= 3600
+eventTimeM = eventTimeTS // 60
+eventTimeTS %= 60
+print(f"{eventTimeD} dia(s)\n{eventTimeH} hora(s)\n{eventTimeM} minuto(s)\n{eventTimeTS} segundo(s)")
