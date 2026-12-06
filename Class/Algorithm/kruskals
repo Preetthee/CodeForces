@@ -1,0 +1,62 @@
+
+# Number of vertices
+vertices = 5
+
+# Edges: [source, destination, weight]
+edges = [
+    [0, 1, 1],
+    [1, 2, 2],
+    [0, 2, 3],
+    [2, 3, 4],
+    [3, 4, 5],
+    [1, 4, 6]
+]
+
+# Sort edges by weight (ascending order)
+edges.sort(key=lambda x: x[2])
+
+# Initially, every vertex is its own parent
+parent = [0, 1, 2, 3, 4]
+
+# Store selected MST edges
+mst = []
+
+total_weight = 0
+
+# Check edges one by one
+for u, v, weight in edges:
+
+    # Find the root of vertex u
+    rootU = u
+    while parent[rootU] != rootU:
+        rootU = parent[rootU]
+
+    # Find the root of vertex v
+    rootV = v
+    while parent[rootV] != rootV:
+        rootV = parent[rootV]
+
+    # If roots are different, no cycle is created
+    if rootU != rootV:
+
+        # Select the edge
+        mst.append([u, v, weight])
+
+        total_weight += weight
+
+        # Merge the two groups
+        parent[rootV] = rootU
+
+    # Otherwise, skip the edge (it creates a cycle)
+
+    # Stop when MST has V-1 edges
+    if len(mst) == vertices - 1:
+        break
+
+# Display the result
+print("Minimum Spanning Tree:")
+
+for edge in mst:
+    print(edge[0], "--", edge[1], "=", edge[2])
+
+print("Total Weight:", total_weight)
